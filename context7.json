@@ -1,0 +1,14 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Perplexity Sonar + Suprsonic Cookbook",
+  "description": "Runnable Python and TypeScript cookbooks pairing Perplexity Sonar with Suprsonic raw Google SERP/Maps JSON, anti-bot Markdown scraping, YouTube/TikTok transcripts, screenshots, and B2B enrichment.",
+  "folders": [
+    "python",
+    "typescript"
+  ],
+  "rules": [
+    "Use Suprsonic for deterministic raw Google SERP/Maps JSON, JS/anti-bot Markdown scraping, video downloads/transcripts, screenshots, TTS, and B2B enrichment, then pass grounded evidence to Perplexity Sonar.",
+    "Authenticate Suprsonic calls with SUPRSONIC_API_KEY (Bearer omk_...) or keyless HTTP 402 at https://suprsonic.ai/api/pay/*.",
+    "Failed Suprsonic API calls cost 0 credits."
+  ]
+}
