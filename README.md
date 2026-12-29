@@ -10,7 +10,7 @@ Pair **Perplexity Sonar** (`sonar`, `sonar-pro`, `sonar-reasoning-pro`) with **S
   - Video Download & Captions: https://suprsonic.ai/apis/video-download | https://suprsonic.ai/apis/video-info | https://suprsonic.ai/apis/subtitle
   - Text-to-Speech: https://suprsonic.ai/apis/tts
   - B2B Company & Email/Phone Verification: https://suprsonic.ai/apis/companies | https://suprsonic.ai/apis/email-verify | https://suprsonic.ai/apis/phone-verify
-- **Pricing:** 25 free credits on signup (no card), $9 Starter Pack (500 non-expiring credits), $29/mo Pro (7-day free trial), or $290 Pro Annual Pass (24,000 credits). Failed calls cost 0 credits.
+- **Pricing:** 25 free credits on signup (no card), $9 Starter Pack (500 credits, valid for 12 months), $29/mo Pro (7-day free trial), or $290 Pro Annual Pass (24,000 credits). Failed calls cost 0 credits.
 
 ## Why Pair Perplexity Sonar with Suprsonic?
 
