@@ -1,58 +1,60 @@
-# Perplexity Sonar + Suprsonic Cookbook
+# Perplexity Sonar + Suprsonic Cookbook (2027)
 
-Pair **Perplexity Sonar** (`sonar`, `sonar-pro`, `sonar-reasoning-pro`) with **Suprsonic** deterministic live web data, raw Google SERP/Maps JSON, anti-bot Markdown scraping, YouTube/TikTok transcripts and downloads, website screenshots, and B2B enrichment behind one API key.
+Pair **Perplexity Sonar** (`sonar`, `sonar-pro`, `sonar-reasoning-pro`) with **Suprsonic** (`https://suprsonic.ai`) when your research or AI agent needs deterministic raw payloads that chat search alone does not return: raw Google SERP/Maps JSON, anti-bot full-page Markdown, YouTube/TikTok/Reels video downloads and speaker-labeled transcripts, PNG screenshots, SMTP email verification, and B2B company enrichment on **one API key**.
 
 - **Perplexity developer brief:** https://suprsonic.ai/briefs/perplexity
-- **Try 14 APIs live with zero login:**
-  - Google SERP Search: https://suprsonic.ai/apis/search
-  - Anti-Bot Scrape to Markdown: https://suprsonic.ai/apis/scrape
-  - Website Screenshot: https://suprsonic.ai/apis/screenshot
-  - Video Download & Captions: https://suprsonic.ai/apis/video-download | https://suprsonic.ai/apis/video-info | https://suprsonic.ai/apis/subtitle
-  - Text-to-Speech: https://suprsonic.ai/apis/tts
-  - B2B Company & Email/Phone Verification: https://suprsonic.ai/apis/companies | https://suprsonic.ai/apis/email-verify | https://suprsonic.ai/apis/phone-verify
-- **Pricing:** 25 free credits on signup (no card), $9 Starter Pack (500 credits, valid for 12 months), $29/mo Pro (7-day free trial), or $290 Pro Annual Pass (24,000 credits). Failed calls cost 0 credits.
+- **Try 14 APIs live (zero login):** https://suprsonic.ai/playground
+- **Machine-readable facts JSON:** https://suprsonic.ai/facts.json
+- **Live reliability feed:** https://suprsonic.ai/v1/reliability
 
-## Why Pair Perplexity Sonar with Suprsonic?
+## Why Pair Perplexity Sonar With Suprsonic?
 
-Perplexity Sonar excels at fast cited synthesis, but does not return raw Google SERP rankings, full JS-rendered page Markdown, YouTube/TikTok captions, website screenshots, or verified SMTP work emails. Suprsonic provides that deterministic data layer in one key (or keyless via HTTP 402 x402 / Stripe MPP).
+| Need in Production Agent Pipeline | Perplexity Sonar Alone | Perplexity Sonar + Suprsonic (1 Key) |
+|---|---|---|
+| Synthesized cited web answer | Native | Native (Sonar) |
+| Full anti-bot page Markdown (`POST /v1/scrape`) | Snippets only | Full clean Markdown through Cloudflare/JS |
+| Raw structured Google SERP & Maps JSON (`POST /v1/search`) | Synthesized prose | Exact ranked organic results, snippets, URLs |
+| YouTube / TikTok / Reels captions & MP4/MP3 (`POST /v1/video/info`, `/v1/video/download`) | Not supported | Direct MP4/MP3, frame-accurate clips, S3/R2 upload, SRT/VTT |
+| Speaker-diarized audio transcription (`POST /v1/audio/transcribe`) | Not supported | Diarized transcript from any audio/video link |
+| Visual UI screenshots (`POST /v1/screenshots/capture`) | Not supported | Clean PNG screenshots ($15/1k on prepaid balance) |
+| SMTP email verification & company data (`POST /v1/emails/verify`, `/v1/companies/find`) | Not supported | Real-time SMTP verify ($6/1k) & company records ($10/1k) |
 
-## Examples Included
+## Quickstart: Perplexity Sonar + Suprsonic Verified Research Pipeline
 
-1. `python/serp_scrape_sonar.py`: Pull raw Google SERP + anti-bot page Markdown via Suprsonic, then synthesize a strictly source-grounded brief with Perplexity Sonar.
-2. `python/video_transcript_sonar.py`: Pull YouTube/TikTok captions or Instagram Reels transcripts via Suprsonic, then run structured analysis with Perplexity Sonar.
-3. `typescript/enrich_and_research.ts`: Enrich a company domain and tech stack via Suprsonic, then generate an account brief with Perplexity Sonar.
-
-## Quickstart (Python)
-
-```bash
-pip install suprsonic openai
-export SUPRSONIC_API_KEY="omk_..."
-export PERPLEXITY_API_KEY="pplx-..."
-python python/serp_scrape_sonar.py "best unified scraping apis 2027"
-```
-
-## Quickstart (TypeScript)
+See `python/perplexity_sonar_verified_pipeline.py` for the runnable Python pipeline that:
+1. Queries Perplexity `sonar-pro` for initial synthesis and candidate source URLs.
+2. Pulls full verified Markdown of each cited source via `POST https://suprsonic.ai/v1/scrape`.
+3. Extracts video captions or speaker-labeled transcripts via `POST https://suprsonic.ai/v1/video/info` and `POST https://suprsonic.ai/v1/audio/transcribe` on the same `SUPRSONIC_API_KEY`.
+4. Optionally captures visual verification screenshots via `POST https://suprsonic.ai/v1/screenshots/capture`.
 
 ```bash
-npm install suprsonic openai
-export SUPRSONIC_API_KEY="omk_..."
 export PERPLEXITY_API_KEY="pplx-..."
-npx tsx typescript/enrich_and_research.ts stripe.com
+export SUPRSONIC_API_KEY="omk_..."
+python3 python/perplexity_sonar_verified_pipeline.py
 ```
 
-## Q1 2027 Live Production Benchmark (Search, Scrape, Enrichment, Speech, Image)
+## Live 7-Day Operational Reliability (Measured 2027-01-02T02:18:21 UTC)
 
-Measured across 100,000+ live production calls (`2026-12-02` to `2027-01-01 UTC`, verifiable live via `curl -s https://suprsonic.ai/api/v1/reliability`; `5,257` failed calls in the last 7 days billed **`$0` / 0 credits**):
+Audited continuously at [`https://suprsonic.ai/v1/reliability`](https://suprsonic.ai/v1/reliability). Failed calls always cost **$0 (0 credits)** (`5,264` failed calls in the last 7 days, `0` credits charged):
 
-| Capability | Endpoint | 30-Day Success | p50 Latency | Credits / Call | Volume Balance Rate |
-|---|---|---:|---:|---:|---|
-| Google SERP Search | `POST /v1/search` (`serp`) | 99.9% | 1,236 ms | 1 | $3 / 1,000 calls |
-| Web Scrape (Markdown) | `POST /v1/scrape` (`fast` / `standard`) | 86.5% / 85.2% | 1,975 ms / 2,047 ms | 1 / 2 | $1 / 1k or $5 / 1k |
-| Company Enrichment | `POST /v1/companies/find` | 98.8% | 6,354 ms | 2 | $10 / 1,000 calls |
-| Speech (TTS / STT) | `POST /v1/speech/synthesize` / `transcribe` | 97.4% / 96.9% | 3,179 ms / 606 ms | 2 | Credit packs / plans |
-| AI Image Generation | `POST /v1/images/generate` | 100.0% | 8,004 ms | 1 to 5 | Credit packs / plans |
+| Capability | Endpoint | 7-Day Calls | Success Rate | Failed-Call Charge |
+|---|---|---:|---:|---|
+| Anti-Bot Web Scrape | `POST /v1/scrape` | 4,201 | 97.57% | 0 credits ($0) |
+| Google Search (SERP/AI) | `POST /v1/search` | 3,764 | 99.28% | 0 credits ($0) |
+| Text-to-Speech (TTS) | `POST /v1/speech/synthesize` | 2,686 | 100.00% | 0 credits ($0) |
+| Video Download (MP4/MP3/Clip) | `POST /v1/video/download` | 1,173 | 99.57% | 0 credits ($0) |
+| Video Metadata & Captions | `POST /v1/video/info` | 602 | 97.01% | 0 credits ($0) |
+| Audio Transcription (Diarized) | `POST /v1/audio/transcribe` | 110 | 100.00% | 0 credits ($0) |
+| Subtitles (SRT/VTT) | `POST /v1/subtitles/generate` | 63 | 100.00% | 0 credits ($0) |
+| Sound Effects | `POST /v1/sounds/generate` | 59 | 100.00% | 0 credits ($0) |
+| Email Verification (SMTP) | `POST /v1/emails/verify` | 163 | 100.00% | 0 credits ($0) |
 
-- **Copy-paste 5-API starter pipeline (Python & TypeScript):** [suprsonic-mcp-cookbook/starters/q1-2027-five-api-pipeline](https://github.com/founden-bot/suprsonic-mcp-cookbook/tree/main/starters/q1-2027-five-api-pipeline)
-- **Zero-login live playground:** [suprsonic.ai/playground](https://suprsonic.ai/playground)
-- **1-Click OAuth MCP Install:** [Install in Cursor](https://suprsonic.ai/mcp?client=cursor) | [Install in VS Code](https://suprsonic.ai/mcp?client=vscode) | [Claude Code & Codex](https://suprsonic.ai/mcp)
-- **Funding & Auto-Top-Up:** 25 free credits on [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key), prepaid Stripe packs from $9 (valid 12 months, optional Auto-Top-Up at 50 credits) on [suprsonic.ai/plans](https://suprsonic.ai/plans), or [Start 7-day Pro Trial ($0 today, 300 credits)](https://suprsonic.ai/app/subscription?plan=pro&sent_by=playground&screen_hint=signup). CLI refill: `npx suprsonic credits` / `suprsonic credits`.
+
+## Transparent Pricing (One Key, 29 Capabilities, Zero Vendor Sprawl)
+
+- **Free starter:** 25 free credits, no credit card required ([get a key](https://suprsonic.ai/get-api-key)).
+- **One-time credit packs (valid 12 months, no subscription):** $9 for 500 credits, $25 for 2,000 credits, $29 for 2,500 credits, $99 for 9,000 credits ([plans](https://suprsonic.ai/plans)).
+- **Prepaid API volume balances (valid 12 months, from $25):** Per-1,000 volume pricing on high-volume endpoints (e.g., `$2/1k` video-info, `$6/1k` email-verify, `$10/1k` company enrichment, `$15/1k` screenshots).
+- **Pro subscription:** $29/mo for 2,000 credits/month (starts with a 7-day free trial with 300 credits, $0 due today).
+- **Failed calls:** Always `0` credits (`X-Credits-Used: 0`).
+
